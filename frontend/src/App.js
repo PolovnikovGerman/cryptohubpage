@@ -8,6 +8,7 @@ import Partners from './components/Partners';
 import Courses from './components/Courses';
 import Leaders from './components/Leaders';
 import Projects from './components/Projects';
+import Testimonials from './components/Testimonials';
 import Newsletter from './components/Newsletter';
 import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
@@ -22,6 +23,7 @@ const Landing = () => (
     <Courses />
     <Leaders />
     <Projects />
+    <Testimonials />
     <Newsletter />
     <Footer />
     <CookieConsent />

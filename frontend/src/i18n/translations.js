@@ -125,6 +125,77 @@ export const translations = {
       accept: 'Accept',
       deny: 'Deny',
     },
+    testimonials: {
+      chip: 'Loved by students',
+      titleA: 'Voices from the',
+      titleB: 'Tutellus community',
+      lead: 'Real stories from students who started with zero crypto knowledge and now build, invest and lead Web3 projects.',
+      rating: 'Average rating',
+      completion: 'Completion rate',
+      students: 'Students',
+      items: [
+        {
+          name: 'Sara Mendoza',
+          role: 'Blockchain Analyst',
+          course: 'Crypto 100X Master',
+          quote: 'I went from being scared of wallets to running my own DeFi portfolio in four months. The pace and community are unbeatable.',
+        },
+        {
+          name: 'Daniel Ortiz',
+          role: 'Founder, TokenLab',
+          course: 'Tokenization Master',
+          quote: 'The Tokenization Master gave me the exact playbook to launch my project. Legal, technical, marketing \u2014 everything is there.',
+        },
+        {
+          name: 'Priya Nair',
+          role: 'Product Manager',
+          course: 'Crypto Fundamentals',
+          quote: 'Clear explanations, zero fluff. I finally understand what my engineering team is building and can contribute in meetings.',
+        },
+        {
+          name: 'Marcus Rojas',
+          role: 'Independent Investor',
+          course: 'Crypto 100X Master',
+          quote: 'The risk framework alone paid for the course ten times over. Highly recommend for anyone entering this cycle.',
+        },
+        {
+          name: 'Lena Fischer',
+          role: 'Smart Contract Dev',
+          course: 'Web3 Fundamentals',
+          quote: 'The community keeps me plugged in long after the course ended. Job referrals, code reviews, side projects \u2014 all here.',
+        },
+        {
+          name: 'Youssef Amrani',
+          role: 'Startup Advisor',
+          course: 'Tokenization Master',
+          quote: 'I advise three startups on token design now. Everything I know started with these instructors and their case studies.',
+        },
+        {
+          name: 'Chloe Barnes',
+          role: 'Marketing Lead',
+          course: 'Crypto Fundamentals',
+          quote: 'Best onboarding into Web3 I have seen. The vocabulary alone made my next role in a crypto company possible.',
+        },
+        {
+          name: 'Rafael Vieira',
+          role: 'Real Estate Investor',
+          course: 'Tokenization Master',
+          quote: 'I tokenised my first property portfolio with what I learned. The support from mentors was outstanding.',
+        },
+        {
+          name: 'Aiko Tanaka',
+          role: 'Software Engineer',
+          course: 'Crypto 100X Master',
+          quote: 'Loved the hands-on approach. Every module ends with something you actually build or execute.',
+        },
+        {
+          name: 'Tom Whittaker',
+          role: 'Financial Analyst',
+          course: 'Crypto Fundamentals',
+          quote: 'The on-chain analysis module changed how I read markets. Nothing else out there compares.',
+        },
+      ],
+    },
     links: {
       learn: {
         certifications: 'Certifications',
@@ -278,6 +349,78 @@ export const translations = {
       accept: 'Aceptar',
       deny: 'Rechazar',
     },
+    testimonials: {
+      chip: 'Recomendado por alumnos',
+      titleA: 'Voces de la',
+      titleB: 'comunidad Tutellus',
+      lead: 'Historias reales de alumnos que empezaron de cero y hoy construyen, invierten y lideran proyectos Web3.',
+      rating: 'Valoración media',
+      completion: 'Tasa de finalización',
+      students: 'Alumnos',
+      items: [
+        {
+          name: 'Sara Mendoza',
+          role: 'Analista Blockchain',
+          course: 'Crypto 100X Master',
+          quote: 'Pasé de tener miedo a las wallets a gestionar mi propia cartera DeFi en cuatro meses. El ritmo y la comunidad son insuperables.',
+        },
+        {
+          name: 'Daniel Ortiz',
+          role: 'Fundador, TokenLab',
+          course: 'Máster en Tokenización',
+          quote: 'El Máster en Tokenización me dio la hoja de ruta exacta para lanzar mi proyecto. Legal, técnico y marketing: todo está ahí.',
+        },
+        {
+          name: 'Priya Nair',
+          role: 'Product Manager',
+          course: 'Fundamentos de Cripto',
+          quote: 'Explicaciones claras, sin relleno. Por fin entiendo lo que construye mi equipo técnico y puedo aportar en las reuniones.',
+        },
+        {
+          name: 'Marcos Rojas',
+          role: 'Inversor independiente',
+          course: 'Crypto 100X Master',
+          quote: 'Solo el módulo de gestión de riesgo ya vale diez veces el precio. Muy recomendable para entrar en este ciclo.',
+        },
+        {
+          name: 'Lena Fischer',
+          role: 'Dev Smart Contracts',
+          course: 'Fundamentos Web3',
+          quote: 'La comunidad me mantiene conectada mucho después del curso. Referencias laborales, revisiones de código, side projects… todo aquí.',
+        },
+        {
+          name: 'Youssef Amrani',
+          role: 'Asesor de startups',
+          course: 'Máster en Tokenización',
+          quote: 'Ahora asesoro a tres startups en diseño de tokens. Todo lo que sé empezó con estos profesores y sus casos.',
+        },
+        {
+          name: 'Chloe Barnes',
+          role: 'Responsable de marketing',
+          course: 'Fundamentos de Cripto',
+          quote: 'El mejor onboarding a Web3 que he visto. Solo el vocabulario me abrió la puerta a mi siguiente puesto en una empresa cripto.',
+        },
+        {
+          name: 'Rafael Vieira',
+          role: 'Inversor inmobiliario',
+          course: 'Máster en Tokenización',
+          quote: 'Tokenicé mi primera cartera de propiedades con lo aprendido. El apoyo de los mentores fue excelente.',
+        },
+        {
+          name: 'Aiko Tanaka',
+          role: 'Ingeniera de software',
+          course: 'Crypto 100X Master',
+          quote: 'Me encantó el enfoque práctico. Cada módulo termina con algo que realmente construyes o ejecutas.',
+        },
+        {
+          name: 'Tom Whittaker',
+          role: 'Analista financiero',
+          course: 'Fundamentos de Cripto',
+          quote: 'El módulo de análisis on-chain cambió mi forma de leer los mercados. Nada por ahí se compara.',
+        },
+      ],
+    },
+
     links: {
       learn: {
         certifications: 'Certificaciones',
