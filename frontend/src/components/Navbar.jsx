@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Menu, X, ChevronDown, User } from 'lucide-react';
+import { Menu, X, ChevronDown, User, Check } from 'lucide-react';
 import { navLinks } from '../mock';
+import { useLanguage } from '../i18n/LanguageContext';
 
-const NavItem = ({ label, items, isNew }) => {
+const NavItem = ({ label, items, groupKey, isNew, newLabel }) => {
   const [open, setOpen] = useState(false);
+  const { t } = useLanguage();
   return (
     <div
       className="relative"
@@ -14,7 +16,7 @@ const NavItem = ({ label, items, isNew }) => {
         {label}
         {isNew && (
           <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-[#ff6a1a] text-black">
-            NEW
+            {newLabel}
           </span>
         )}
         <ChevronDown className="w-3.5 h-3.5 opacity-70" />
@@ -24,12 +26,58 @@ const NavItem = ({ label, items, isNew }) => {
           <div className="min-w-[220px] card-dark p-2 shadow-2xl">
             {items.map((it) => (
               <a
-                key={it.label}
+                key={it.key}
                 href={it.href}
                 className="block px-3 py-2 text-sm text-zinc-300 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
               >
-                {it.label}
+                {t(`links.${groupKey}.${it.key}`)}
               </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const LangSwitcher = () => {
+  const { lang, setLang } = useLanguage();
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <button
+        className="text-sm text-zinc-300 hover:text-white transition-colors flex items-center gap-1 px-2 py-1 rounded"
+        aria-label="Language switcher"
+      >
+        {lang.toUpperCase()}
+        <ChevronDown className="w-3.5 h-3.5 opacity-70" />
+      </button>
+      {open && (
+        <div className="absolute right-0 top-full pt-2 z-50">
+          <div className="min-w-[120px] card-dark p-1 shadow-2xl">
+            {[
+              { code: 'en', label: 'English' },
+              { code: 'es', label: 'Español' },
+            ].map((opt) => (
+              <button
+                key={opt.code}
+                onClick={() => {
+                  setLang(opt.code);
+                  setOpen(false);
+                }}
+                className={`w-full flex items-center justify-between gap-2 px-3 py-2 text-sm rounded-lg transition-colors ${
+                  lang === opt.code
+                    ? 'text-white bg-white/5'
+                    : 'text-zinc-300 hover:text-white hover:bg-white/5'
+                }`}
+              >
+                <span>{opt.label}</span>
+                {lang === opt.code && <Check className="w-3.5 h-3.5 text-[#ff6a1a]" />}
+              </button>
             ))}
           </div>
         </div>
@@ -41,6 +89,7 @@ const NavItem = ({ label, items, isNew }) => {
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { t, lang, setLang } = useLanguage();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -64,17 +113,17 @@ export default function Navbar() {
           </a>
 
           <nav className="hidden md:flex items-center gap-7">
-            <NavItem label="Learn" items={navLinks.learn} isNew />
-            <NavItem label="Tokenize" items={navLinks.tokenize} />
-            <NavItem label="Companies" items={navLinks.companies} />
-            <NavItem label="Community" items={navLinks.community} />
+            <NavItem label={t('nav.learn')} items={navLinks.learn} groupKey="learn" isNew newLabel={t('nav.new')} />
+            <NavItem label={t('nav.tokenize')} items={navLinks.tokenize} groupKey="tokenize" />
+            <NavItem label={t('nav.companies')} items={navLinks.companies} groupKey="companies" />
+            <NavItem label={t('nav.community')} items={navLinks.community} groupKey="community" />
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
-            <button className="text-sm text-zinc-400 hover:text-white transition-colors">EN</button>
+            <LangSwitcher />
             <button className="btn-secondary flex items-center gap-2 px-4 py-2 rounded-full text-sm">
               <User className="w-4 h-4" />
-              Sign up
+              {t('nav.signup')}
             </button>
           </div>
 
@@ -91,12 +140,28 @@ export default function Navbar() {
       {mobileOpen && (
         <div className="md:hidden bg-[#0a0a0b] border-t border-white/5">
           <div className="px-5 py-4 space-y-2">
-            {['Learn', 'Tokenize', 'Companies', 'Community'].map((label) => (
-              <a key={label} href="#" className="block py-2 text-zinc-300 hover:text-white">
-                {label}
+            {['learn', 'tokenize', 'companies', 'community'].map((k) => (
+              <a key={k} href="#" className="block py-2 text-zinc-300 hover:text-white">
+                {t(`nav.${k}`)}
               </a>
             ))}
-            <button className="btn-primary w-full py-2.5 rounded-full text-sm mt-3">Sign up</button>
+            <div className="flex items-center gap-2 pt-2">
+              <button
+                onClick={() => setLang('en')}
+                className={`text-xs px-3 py-1 rounded-full border ${lang === 'en' ? 'border-[#ff6a1a] text-[#ff6a1a]' : 'border-[#26262b] text-zinc-400'}`}
+              >
+                EN
+              </button>
+              <button
+                onClick={() => setLang('es')}
+                className={`text-xs px-3 py-1 rounded-full border ${lang === 'es' ? 'border-[#ff6a1a] text-[#ff6a1a]' : 'border-[#26262b] text-zinc-400'}`}
+              >
+                ES
+              </button>
+            </div>
+            <button className="btn-primary w-full py-2.5 rounded-full text-sm mt-3">
+              {t('nav.signup')}
+            </button>
           </div>
         </div>
       )}

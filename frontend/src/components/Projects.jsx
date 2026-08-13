@@ -1,9 +1,11 @@
 import React, { useRef } from 'react';
 import { ChevronLeft, ChevronRight, ArrowUpRight, Boxes } from 'lucide-react';
-import { projects } from '../mock';
+import { projectIds } from '../mock';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Projects() {
   const scrollerRef = useRef(null);
+  const { t } = useLanguage();
 
   const scroll = (dir) => {
     const el = scrollerRef.current;
@@ -19,12 +21,10 @@ export default function Projects() {
           <div>
             <div className="chip mb-4">
               <Boxes className="w-3.5 h-3.5 text-[#ff6a1a]" />
-              Case Studies
+              {t('projects.chip')}
             </div>
-            <h2 className="font-display text-3xl md:text-5xl font-semibold leading-tight">Projects</h2>
-            <p className="text-zinc-400 mt-2 text-sm max-w-md">
-              Real Web3 ventures we have designed, built and launched with our partners.
-            </p>
+            <h2 className="font-display text-3xl md:text-5xl font-semibold leading-tight">{t('projects.title')}</h2>
+            <p className="text-zinc-400 mt-2 text-sm max-w-md">{t('projects.lead')}</p>
           </div>
           <div className="flex gap-2">
             <button
@@ -49,9 +49,9 @@ export default function Projects() {
           className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
           style={{ scrollbarWidth: 'none' }}
         >
-          {projects.map((p, i) => (
+          {projectIds.map((id, i) => (
             <article
-              key={p.id}
+              key={id}
               className="card-dark min-w-[300px] md:min-w-[340px] snap-start p-6 flex flex-col"
             >
               <div
@@ -70,16 +70,16 @@ export default function Projects() {
                   }}
                 />
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="font-display text-3xl font-bold text-white/80">{p.name}</span>
+                  <span className="font-display text-3xl font-bold text-white/80">{t(`projects.items.${id}.name`)}</span>
                 </div>
                 <span className="absolute top-3 left-3 text-[10px] uppercase tracking-wider px-2 py-1 rounded-full bg-black/50 border border-white/10 text-zinc-300">
-                  Project 0{i + 1}
+                  {t('projects.badge')} 0{i + 1}
                 </span>
               </div>
-              <h3 className="font-display text-lg font-semibold text-white">{p.name}</h3>
-              <p className="text-sm text-zinc-400 mt-2 leading-relaxed flex-1">{p.description}</p>
+              <h3 className="font-display text-lg font-semibold text-white">{t(`projects.items.${id}.name`)}</h3>
+              <p className="text-sm text-zinc-400 mt-2 leading-relaxed flex-1">{t(`projects.items.${id}.description`)}</p>
               <button className="mt-5 text-sm text-[#ff6a1a] hover:text-[#ff8437] transition-colors inline-flex items-center gap-1.5 self-start">
-                Know more
+                {t('projects.knowMore')}
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
             </article>

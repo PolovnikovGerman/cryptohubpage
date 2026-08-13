@@ -1,7 +1,9 @@
 import React from 'react';
 import { ShieldCheck, ArrowUpRight, Zap, Lock } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function Leaders() {
+  const { t } = useLanguage();
   return (
     <section className="relative py-20 border-t border-white/5">
       <div className="max-w-7xl mx-auto px-5 md:px-8">
@@ -11,7 +13,6 @@ export default function Leaders() {
             <div className="aspect-square max-w-md mx-auto relative">
               <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#ff6a1a]/15 via-transparent to-transparent blur-2xl" />
               <div className="relative w-full h-full rounded-3xl border border-white/10 bg-[#0f0f13] overflow-hidden float-slow">
-                {/* Isometric-style illustration made in CSS */}
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="relative w-64 h-64">
                     <div className="absolute inset-x-6 bottom-6 h-14 rounded-lg bg-gradient-to-br from-[#1a1a20] to-[#0f0f13] border border-white/10" />
@@ -41,16 +42,12 @@ export default function Leaders() {
           <div>
             <div className="chip mb-5">
               <ShieldCheck className="w-3.5 h-3.5 text-[#ff6a1a]" />
-              Built Different
+              {t('leaders.chip')}
             </div>
             <h2 className="font-display text-3xl md:text-5xl font-semibold leading-tight">
-              Leaders in <span className="gradient-text">Tokenization</span> since 2017
+              {t('leaders.titleA')} <span className="gradient-text">{t('leaders.titleHighlight')}</span> {t('leaders.titleB')}
             </h2>
-            <p className="mt-5 text-zinc-400 leading-relaxed max-w-lg">
-              We have worked on a multitude of networks and launched dozens of tokens to the
-              market, being one of the international groups with the most experience in the
-              industry.
-            </p>
+            <p className="mt-5 text-zinc-400 leading-relaxed max-w-lg">{t('leaders.lead')}</p>
 
             <div className="mt-6 space-y-3 max-w-lg">
               <div className="card-dark p-4 flex items-start gap-4">
@@ -58,10 +55,8 @@ export default function Leaders() {
                   <Zap className="w-4.5 h-4.5 text-[#ff6a1a]" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-white">Own Web3 products</p>
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    We develop our own tokenization and Web3 infrastructure end to end.
-                  </p>
+                  <p className="text-sm font-medium text-white">{t('leaders.feature1Title')}</p>
+                  <p className="text-xs text-zinc-400 mt-0.5">{t('leaders.feature1Desc')}</p>
                 </div>
               </div>
               <div className="card-dark p-4 flex items-start gap-4">
@@ -69,16 +64,14 @@ export default function Leaders() {
                   <Lock className="w-4.5 h-4.5 text-[#ff6a1a]" />
                 </div>
                 <div>
-                  <p className="text-sm font-medium text-white">Security audits</p>
-                  <p className="text-xs text-zinc-400 mt-0.5">
-                    We deliver token launches, audits and services for third parties.
-                  </p>
+                  <p className="text-sm font-medium text-white">{t('leaders.feature2Title')}</p>
+                  <p className="text-xs text-zinc-400 mt-0.5">{t('leaders.feature2Desc')}</p>
                 </div>
               </div>
             </div>
 
             <button className="btn-primary rounded-full px-5 py-2.5 text-sm mt-7 inline-flex items-center gap-2">
-              Know more
+              {t('leaders.cta')}
               <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>

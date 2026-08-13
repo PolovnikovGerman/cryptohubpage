@@ -1,14 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
+import { useLanguage } from '../i18n/LanguageContext';
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
+  const { t } = useLanguage();
 
   useEffect(() => {
     const accepted = localStorage.getItem('tutellus_cookie');
     if (!accepted) {
-      const t = setTimeout(() => setVisible(true), 1200);
-      return () => clearTimeout(t);
+      const timer = setTimeout(() => setVisible(true), 1200);
+      return () => clearTimeout(timer);
     }
   }, []);
 
@@ -29,24 +31,20 @@ export default function CookieConsent() {
         >
           <X className="w-4 h-4" />
         </button>
-        <h4 className="font-display font-semibold text-white text-base mb-1">Cookie Consent</h4>
-        <p className="text-xs text-zinc-400 leading-relaxed pr-6">
-          We use cookies and other proprietary technologies to make our website work correctly and
-          safely and to personalize its content. We also use them to analyze user navigation and
-          adjust advertising to their tastes and preferences.
-        </p>
+        <h4 className="font-display font-semibold text-white text-base mb-1">{t('cookies.title')}</h4>
+        <p className="text-xs text-zinc-400 leading-relaxed pr-6">{t('cookies.body')}</p>
         <div className="flex items-center justify-end gap-2 mt-4">
           <button
             onClick={() => decide('denied')}
             className="btn-secondary rounded-full px-4 py-1.5 text-xs"
           >
-            Deny
+            {t('cookies.deny')}
           </button>
           <button
             onClick={() => decide('accepted')}
             className="btn-primary rounded-full px-4 py-1.5 text-xs"
           >
-            Accept
+            {t('cookies.accept')}
           </button>
         </div>
       </div>

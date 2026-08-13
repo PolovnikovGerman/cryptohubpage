@@ -1,36 +1,38 @@
 import React from 'react';
 import { Twitter, Facebook, Instagram, Linkedin, MessageCircle } from 'lucide-react';
 import { navLinks } from '../mock';
+import { useLanguage } from '../i18n/LanguageContext';
 
-const Column = ({ title, items }) => (
-  <div>
-    <h4 className="font-display text-sm font-semibold text-white mb-4">{title}</h4>
-    <ul className="space-y-2.5">
-      {items.map((it) => (
-        <li key={it.label}>
-          <a
-            href={it.href}
-            className="text-sm text-zinc-400 hover:text-[#ff6a1a] transition-colors"
-          >
-            {it.label}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
-);
+const Column = ({ title, items, groupKey }) => {
+  const { t } = useLanguage();
+  return (
+    <div>
+      <h4 className="font-display text-sm font-semibold text-white mb-4">{title}</h4>
+      <ul className="space-y-2.5">
+        {items.map((it) => (
+          <li key={it.key}>
+            <a
+              href={it.href}
+              className="text-sm text-zinc-400 hover:text-[#ff6a1a] transition-colors"
+            >
+              {t(`links.${groupKey}.${it.key}`)}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
 
 export default function Footer() {
+  const { t } = useLanguage();
   return (
     <footer className="relative border-t border-white/5 bg-[#08080a] pt-14">
-      {/* Disclaimer strip */}
       <div className="max-w-5xl mx-auto px-5 md:px-8 pb-10 text-center">
         <p className="text-xs text-zinc-500 leading-relaxed">
-          Investment in crypto assets is not regulated, may not be suitable for retail investors,
-          and the entire amount invested may be lost. It is important to read and understand the
-          risks of this investment, which are explained in detail at this{' '}
+          {t('footer.disclaimer')}{' '}
           <a href="#" className="text-[#ff6a1a] hover:underline">
-            location
+            {t('footer.location')}
           </a>
           .
         </p>
@@ -47,7 +49,7 @@ export default function Footer() {
             <span className="font-display font-semibold text-lg">Tutellus</span>
           </div>
           <p className="text-sm text-zinc-400 max-w-xs">
-            The community that moves with you.{' '}
+            {t('footer.tagline')}{' '}
             <a href="mailto:hello@tutellus.com" className="text-[#ff6a1a] hover:underline">
               hello@tutellus.com
             </a>
@@ -66,23 +68,23 @@ export default function Footer() {
           </div>
         </div>
 
-        <Column title="Learn" items={navLinks.learn} />
-        <Column title="Tokenize" items={navLinks.tokenize} />
+        <Column title={t('footer.columns.learn')} items={navLinks.learn} groupKey="learn" />
+        <Column title={t('footer.columns.tokenize')} items={navLinks.tokenize} groupKey="tokenize" />
         <div className="space-y-10">
-          <Column title="Companies" items={navLinks.companies} />
-          <Column title="Community" items={navLinks.community} />
+          <Column title={t('footer.columns.companies')} items={navLinks.companies} groupKey="companies" />
+          <Column title={t('footer.columns.community')} items={navLinks.community} groupKey="community" />
         </div>
       </div>
 
       <div className="divider" />
       <div className="max-w-7xl mx-auto px-5 md:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
         <p className="text-xs text-zinc-500">
-          © {new Date().getFullYear()} Tutellus. All rights reserved.
+          © {new Date().getFullYear()} Tutellus. {t('footer.rights')}
         </p>
         <div className="flex items-center gap-5 text-xs text-zinc-500">
-          <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-          <a href="#" className="hover:text-white transition-colors">Terms</a>
-          <a href="#" className="hover:text-white transition-colors">Cookies</a>
+          <a href="#" className="hover:text-white transition-colors">{t('footer.privacy')}</a>
+          <a href="#" className="hover:text-white transition-colors">{t('footer.terms')}</a>
+          <a href="#" className="hover:text-white transition-colors">{t('footer.cookies')}</a>
         </div>
       </div>
     </footer>

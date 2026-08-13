@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Sparkles, ArrowRight } from 'lucide-react';
-import { banner } from '../mock';
+import { bannerConfig } from '../mock';
+import { useLanguage } from '../i18n/LanguageContext';
 
 function useCountdown(iso) {
   const target = new Date(iso).getTime();
@@ -27,7 +28,8 @@ const TimeBox = ({ value, label }) => (
 );
 
 export default function TopBanner() {
-  const { days, hours, minutes, seconds } = useCountdown(banner.targetIso);
+  const { days, hours, minutes, seconds } = useCountdown(bannerConfig.targetIso);
+  const { t } = useLanguage();
 
   return (
     <div className="top-bar pt-16">
@@ -38,17 +40,17 @@ export default function TopBanner() {
               <Sparkles className="w-4 h-4 text-[#ff6a1a]" />
             </div>
             <div className="min-w-0">
-              <p className="text-sm text-white font-medium truncate">{banner.title}</p>
-              <p className="text-xs text-zinc-500 truncate">{banner.meta} · {banner.subtitle}</p>
+              <p className="text-sm text-white font-medium truncate">{t('banner.title')}</p>
+              <p className="text-xs text-zinc-500 truncate">{t('banner.meta')} · {t('banner.subtitle')}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <TimeBox value={days} label="days" />
-            <TimeBox value={hours} label="hrs" />
-            <TimeBox value={minutes} label="min" />
-            <TimeBox value={seconds} label="sec" />
+            <TimeBox value={days} label={t('banner.days')} />
+            <TimeBox value={hours} label={t('banner.hrs')} />
+            <TimeBox value={minutes} label={t('banner.min')} />
+            <TimeBox value={seconds} label={t('banner.sec')} />
             <button className="btn-primary rounded-full px-4 py-2 text-sm flex items-center gap-1.5 ml-1">
-              Sign up for free
+              {t('banner.cta')}
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

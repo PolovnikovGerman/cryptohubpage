@@ -11,6 +11,7 @@ import Projects from './components/Projects';
 import Newsletter from './components/Newsletter';
 import Footer from './components/Footer';
 import CookieConsent from './components/CookieConsent';
+import { LanguageProvider } from './i18n/LanguageContext';
 
 const Landing = () => (
   <>
@@ -30,11 +31,13 @@ const Landing = () => (
 function App() {
   return (
     <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Landing />} />
-        </Routes>
-      </BrowserRouter>
+      <LanguageProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+          </Routes>
+        </BrowserRouter>
+      </LanguageProvider>
     </div>
   );
 }
